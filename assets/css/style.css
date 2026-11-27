@@ -933,6 +933,54 @@ h1, h2, h3 { font-weight: 500; }
   .about__grid > .strengths li { flex: 1; align-content: start; }
 }
 
+/* how I research: three methods under the strengths, shown on a course project (26.11.2026).
+   Full width of the About grid; the methods stack on phones and tablets, three columns from 1100 px */
+.research { margin-top: var(--space-6); }
+.research__title { font-size: var(--text-h3); line-height: 1.25; }
+.research__lead { margin-top: var(--space-3); max-width: 46ch; color: var(--text-muted); }
+.research__list {
+  display: grid;
+  gap: var(--space-7) var(--gutter);
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.research__item { padding-top: var(--space-5); border-top: var(--border) solid var(--line); }
+.research__name { margin: 0; font-size: var(--text-body-l); line-height: 1.5; font-weight: 500; }
+.research__text { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.5; color: var(--text-muted); }
+.research__stats,
+.research__fixes {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.research__num {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-h2);
+  line-height: 1.1;
+  color: var(--text);
+}
+.research__stats li { color: var(--text-muted); }
+.research__was { color: var(--text-muted); }
+.research__note { margin-top: var(--space-7); font-size: var(--text-caption); line-height: 1.4; letter-spacing: 0.02em; font-weight: 500; color: var(--text-muted); }
+/* the link to the course projects page: a full-size text link with an arrow, easy to tap */
+.research__more { display: flex; align-items: center; gap: var(--space-2); width: fit-content; min-height: var(--size-tap); margin-top: var(--space-1); font-size: var(--text-small); font-weight: 500; color: var(--text); }
+.research__more span { transition: transform var(--dur-base) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .research__more:hover span { transform: translateX(var(--space-1)); }
+}
+@media (min-width: 1100px) {
+  .research { margin-top: var(--space-8); }
+  .research__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* ---------- Running line ---------- */
 
 /* an italic serif line on the light page, between About and the dark footer:
@@ -1227,6 +1275,55 @@ h1, h2, h3 { font-weight: 500; }
 .shot--bare img { border: 0; border-radius: 0; background: none; }
 .shot--tall img { width: auto; max-width: 100%; max-height: calc(var(--space-11) * 4.5); margin: 0 auto; }
 .shot figcaption { margin-top: var(--space-3); text-align: center; font-size: var(--text-small); line-height: 1.5; color: var(--text-muted); }
+
+/* course projects page (26.11.2026): key numbers in a grid, and a two-column table
+   "what got in the way / what changed". On desktop both sit right of the title, like the decision text */
+.research__stats--case { gap: var(--space-6) var(--gutter); font-size: var(--text-body); line-height: 1.6; }
+.case-table { width: 100%; margin-top: var(--space-5); border-collapse: collapse; font-size: var(--text-small); line-height: 1.5; }
+.case-table th { padding: 0 var(--space-4) var(--space-2) 0; text-align: left; font-size: var(--text-caption); line-height: 1.4; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.case-table td { width: 50%; padding: var(--space-3) var(--space-4) var(--space-3) 0; vertical-align: top; border-top: var(--border) solid var(--line); }
+.case-table td:first-child { color: var(--text-muted); }
+.decision > .case-points { margin-top: var(--space-4); }
+/* the amount of work done, one line of numbers at the start of a course project */
+.work-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--gutter);
+  margin: 0;
+  padding: var(--space-5) 0;
+  list-style: none;
+  border-top: var(--border) solid var(--line);
+  border-bottom: var(--border) solid var(--line);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.work-strip__num {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  color: var(--text);
+}
+.case-sec__body > .work-strip + .decision { margin-top: var(--space-9); }
+.case-methods { max-width: 60ch; font-size: var(--text-small); line-height: 1.5; color: var(--text-muted); }
+.research__stats--case + .decision__body { margin-top: var(--space-6); }
+@media (min-width: 768px) {
+  .research__stats--case { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .decision > .research__stats--case,
+  .decision > .case-table,
+  .decision > .case-points { grid-column: 7 / 13; margin-top: 0; }
+  .decision > .decision__body + .case-table { margin-top: var(--space-5); }
+  .decision > .research__stats--case + .decision__body { margin-top: var(--space-6); }
+  .work-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  /* the methods line sits right under the task text, next to the tall title */
+  .case-sec__head:has(.case-methods) .case-sec__title { grid-row: 2 / span 2; align-self: start; }
+}
 
 /* the end of a case: a big card for the next case (the main action) and a calm link back to all cases.
    Phones: the card first, the link under it; from tablet up one row, the link on the left */
