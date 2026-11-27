@@ -970,12 +970,8 @@ h1, h2, h3 { font-weight: 500; }
 .research__stats li { color: var(--text-muted); }
 .research__was { color: var(--text-muted); }
 .research__note { margin-top: var(--space-7); font-size: var(--text-caption); line-height: 1.4; letter-spacing: 0.02em; font-weight: 500; color: var(--text-muted); }
-/* the link to the course projects page: a full-size text link with an arrow, easy to tap */
-.research__more { display: flex; align-items: center; gap: var(--space-2); width: fit-content; min-height: var(--size-tap); margin-top: var(--space-1); font-size: var(--text-small); font-weight: 500; color: var(--text); }
-.research__more span { transition: transform var(--dur-base) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) {
-  .research__more:hover span { transform: translateX(var(--space-1)); }
-}
+/* the link to the course projects page: the site's standard outlined button, like "Download resume" */
+.research__actions { margin-top: var(--space-5); }
 @media (min-width: 1100px) {
   .research { margin-top: var(--space-8); }
   .research__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
