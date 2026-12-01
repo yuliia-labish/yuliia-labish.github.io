@@ -935,17 +935,18 @@ h1, h2, h3 { font-weight: 500; }
 
 /* how I research: three methods under the strengths, shown on a course project (26.11.2026).
    Full width of the About grid; the methods stack on phones and tablets, three columns from 1100 px */
-.research { margin-top: var(--space-6); }
-.research__title { font-size: var(--text-h3); line-height: 1.25; }
+/* sub-blocks of About (How I research, What colleagues say) share one heading, list, hairline and button rhythm */
+.research, .quotes { margin-top: var(--space-6); }
+.research__title, .quotes__title { font-size: var(--text-h3); line-height: 1.25; }
 .research__lead { margin-top: var(--space-3); max-width: 46ch; color: var(--text-muted); }
-.research__list {
+.research__list, .quotes__list {
   display: grid;
   gap: var(--space-7) var(--gutter);
   margin: var(--space-7) 0 0;
   padding: 0;
   list-style: none;
 }
-.research__item { padding-top: var(--space-5); border-top: var(--border) solid var(--line); }
+.research__item, .quote { padding-top: var(--space-5); border-top: var(--border) solid var(--line); }
 .research__name { margin: 0; font-size: var(--text-body-l); line-height: 1.5; font-weight: 500; }
 .research__text { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.5; color: var(--text-muted); }
 .research__stats,
@@ -971,9 +972,21 @@ h1, h2, h3 { font-weight: 500; }
 .research__was { color: var(--text-muted); }
 .research__note { margin-top: var(--space-7); font-size: var(--text-caption); line-height: 1.4; letter-spacing: 0.02em; font-weight: 500; color: var(--text-muted); }
 /* the link to the course projects page: the site's standard outlined button, like "Download resume" */
-.research__actions { margin-top: var(--space-5); }
+.research__actions, .quotes__actions { margin-top: var(--space-5); }
+/* what colleagues say: two short quotes from LinkedIn recommendations, side by side from 768 px (01.12.2026).
+   Heading, list, hairline and button come from the How I research rules above.
+   Both cards are as tall as the taller one; the quote takes the free space, so names and roles line up */
+.quote { display: flex; flex-direction: column; margin: 0; }
+.quote blockquote { flex: 1; margin: 0; }
+.quote blockquote p { font-size: var(--text-body-l); line-height: 1.5; }
+.quote figcaption { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-5); font-size: var(--text-small); line-height: 1.5; }
+.quote__name { font-weight: 500; }
+.quote__role { color: var(--text-muted); }
+@media (min-width: 768px) {
+  .quotes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 1100px) {
-  .research { margin-top: var(--space-8); }
+  .research, .quotes { margin-top: var(--space-8); }
   .research__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
