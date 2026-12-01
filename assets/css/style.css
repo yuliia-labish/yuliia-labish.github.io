@@ -946,7 +946,7 @@ h1, h2, h3 { font-weight: 500; }
   padding: 0;
   list-style: none;
 }
-.research__item, .quote { padding-top: var(--space-5); border-top: var(--border) solid var(--line); }
+.research__item { padding-top: var(--space-5); border-top: var(--border) solid var(--line); }
 .research__name { margin: 0; font-size: var(--text-body-l); line-height: 1.5; font-weight: 500; }
 .research__text { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.5; color: var(--text-muted); }
 .research__stats,
@@ -974,16 +974,37 @@ h1, h2, h3 { font-weight: 500; }
 /* the link to the course projects page: the site's standard outlined button, like "Download resume" */
 .research__actions, .quotes__actions { margin-top: var(--space-5); }
 /* what colleagues say: two short quotes from LinkedIn recommendations, side by side from 768 px (01.12.2026).
-   Heading, list, hairline and button come from the How I research rules above.
+   Heading, list and button come from the How I research rules above; the quotes sit on light cards
+   (the same surface and radius as the screenshot panels and the next-case card), so the two blocks don't merge.
    Both cards are as tall as the taller one; the quote takes the free space, so names and roles line up */
-.quote { display: flex; flex-direction: column; margin: 0; }
+.quote { display: flex; flex-direction: column; margin: 0; padding: var(--space-6); border-radius: var(--radius-m); background: var(--surface); }
 .quote blockquote { flex: 1; margin: 0; }
-.quote blockquote p { font-size: var(--text-body-l); line-height: 1.5; }
+/* the opening mark in the italic accent font, like the intro line and the running line;
+   line-height 0.6 trims the empty space the glyph has above and below it */
+.quote blockquote::before {
+  content: "\201C";
+  display: block;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--text-h1);
+  line-height: 0.6;
+}
+.quote blockquote p {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--text-body-l); /* phones: one step smaller, so a quote is not ten lines long */
+  line-height: 1.35;
+}
 .quote figcaption { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-5); font-size: var(--text-small); line-height: 1.5; }
 .quote__name { font-weight: 500; }
 .quote__role { color: var(--text-muted); }
 @media (min-width: 768px) {
   .quotes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote { padding: var(--space-7); }
+  .quote blockquote p { font-size: var(--text-h4); }
 }
 @media (min-width: 1100px) {
   .research, .quotes { margin-top: var(--space-8); }
